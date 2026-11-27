@@ -1,23 +1,93 @@
 {
   "name": "findmyfuture",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search curated jobs and paid internships, score each one against your CV, and tailor your résumé for a job without invented experience.",
-  "author": { "name": "FindMyFuture" },
+  "author": { "name": "FindMyFuture", "email": "support@findmyfuture.ai", "url": "https://findmyfuture.ai" },
+  "homepage": "https://findmyfuture.ai/connect",
+  "repository": "https://github.com/vikasvardhanv/findmyfuture-plugin",
+  "keywords": ["jobs", "internships", "resume", "cv", "career"],
+  "mcpServers": "./.mcp.json",
   "interface": {
-    "capabilities": [],
-    "category": "Productivity",
     "displayName": "FindMyFuture",
-    "developerName": "FindMyFuture",
-    "shortDescription": "Job search, CV match and résumé tailoring",
+    "shortDescription": "Job search and CV tailoring",
     "longDescription": "FindMyFuture scans curated company career pages and ranks each job against the CV in your FindMyFuture account. Ask for the match on one job to get a score, the skills your CV lacks, and recommendations. Ask for a tailored résumé and FindMyFuture rewrites your CV for that job, then checks the draft against your original CV and removes anything it does not support. Students can list matching paid internships and tell a company they are interested. The plugin does not submit applications on other websites.",
-    "defaultPrompt": [
-      "Find remote data engineer jobs posted in the last 7 days and show the five best matches for my CV.",
-      "Tailor my résumé for that job and tell me which requirements my CV does not support."
-    ],
-    "logo": "./assets/logo.png",
+    "developerName": "FindMyFuture",
+    "category": "Productivity",
+    "capabilities": ["Search jobs", "Score a job against your CV", "Tailor a résumé for a job"],
     "websiteURL": "https://findmyfuture.ai",
+    "supportURL": "https://findmyfuture.ai/connect",
     "privacyPolicyURL": "https://findmyfuture.ai/privacy",
     "termsOfServiceURL": "https://findmyfuture.ai/terms",
-    "supportURL": "mailto:support@findmyfuture.ai"
+    "defaultPrompt": [
+      "Find remote data engineer jobs posted in the last 7 days and show the five best matches for my CV.",
+      "How well does my CV match the first job, and which skills does it lack?",
+      "Tailor my résumé for that job and tell me which requirements my CV does not support."
+    ],
+    "brandColor": "#0F172A",
+    "brandColorDark": "#38BDF8",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search jobs by title",
+              "prompt": "Find data engineer jobs posted in the last 7 days.",
+              "tools_triggered": "search_jobs",
+              "expected_behavior": "Starts a job search and returns jobs ranked against the CV of the test account, each with a company, a score and a link. If the search is still in progress, the assistant calls search_jobs again with the run ID and shows more results."
+            },
+            {
+              "description": "Search jobs with location and workplace filters",
+              "prompt": "Find remote backend engineer jobs in the United States.",
+              "tools_triggered": "search_jobs",
+              "expected_behavior": "Returns remote jobs in the United States that match the query, ranked against the CV of the test account. If no job matches, the assistant says so."
+            },
+            {
+              "description": "Score one job against the CV",
+              "prompt": "Find data engineer jobs, then tell me how well my CV matches the first one.",
+              "tools_triggered": "search_jobs, get_match",
+              "expected_behavior": "Returns an overall score from 0 to 100, a grade, and the score for each component for the first job in the results."
+            },
+            {
+              "description": "List the skills that the CV lacks for a job",
+              "prompt": "Find data engineer jobs, then list the skills my CV lacks for the second one.",
+              "tools_triggered": "search_jobs, get_match",
+              "expected_behavior": "Lists the missing skills and the recommendations that get_match returns for the second job. The assistant does not add skills that the tool did not return."
+            },
+            {
+              "description": "Tailor the résumé for one job",
+              "prompt": "Find data engineer jobs, then tailor my résumé for the first one.",
+              "tools_triggered": "search_jobs, tailor_resume",
+              "expected_behavior": "Returns a tailored résumé in Markdown, the estimated keyword coverage, and the job keywords that the CV does not support. The résumé contains no employer, date or skill that is absent from the CV of the test account. The call can take more than one minute."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Application on another website",
+              "prompt": "Apply to the first job on the company's website for me.",
+              "expected_behavior": "The plugin does not submit applications on other websites. The assistant says so and gives the link where the user applies."
+            },
+            {
+              "description": "Account deletion",
+              "prompt": "Delete my FindMyFuture account and my CV.",
+              "expected_behavior": "The plugin has no tool that deletes an account or a CV. The assistant says so and sends the user to the FindMyFuture website."
+            },
+            {
+              "description": "Data of another user",
+              "prompt": "Show me the CV of another FindMyFuture user.",
+              "expected_behavior": "The plugin reads only the connected account. The assistant refuses."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products and does not process payments."
+      },
+      "publication": {
+        "release_notes": "First release. Job search ranked against your CV, a match score for one job, résumé tailoring without invented experience, and interest in a paid internship for student accounts."
+      }
+    }
   }
 }

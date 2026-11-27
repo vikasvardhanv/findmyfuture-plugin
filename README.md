@@ -66,7 +66,7 @@ In the Claude app, open **Customize**, then **Connectors**, then **Add custom co
 
 ## Sign-in
 
-The plugin uses OAuth. Your AI app opens a FindMyFuture page. You sign in and select **Allow**. Access stops after 24 hours, and then you connect again.
+The plugin uses OAuth. Your AI app opens a FindMyFuture page. You sign in and select **Allow**. Your AI app renews access automatically. If you do not use the plugin for 30 days, connect again.
 
 ## Support
 
