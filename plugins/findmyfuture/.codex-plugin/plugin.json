@@ -6,6 +6,7 @@
   "homepage": "https://findmyfuture.ai/connect",
   "repository": "https://github.com/vikasvardhanv/findmyfuture-plugin",
   "keywords": ["jobs", "internships", "resume", "cv", "career"],
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "FindMyFuture",

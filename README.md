@@ -9,6 +9,8 @@ This plugin connects Claude Code and Codex to your FindMyFuture account. It adds
 | `tailor_resume` | Rewrites your CV for one job. It does not invent experience. |
 | `apply_to_internship` | Tells a company in the FindMyFuture internship marketplace that you are interested. |
 
+The plugin also has one skill, `find-jobs`. The skill tells the AI app how to use the tools in order: search, match, then tailor.
+
 The plugin does not submit applications on other websites.
 
 ## Before you start
