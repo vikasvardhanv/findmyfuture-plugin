@@ -1,0 +1,8 @@
+{
+  "name": "findmyfuture",
+  "version": "1.0.0",
+  "description": "Search curated jobs and paid internships, score each one against your CV, and tailor your résumé for a job without invented experience.",
+  "author": { "name": "FindMyFuture", "url": "https://findmyfuture.ai" },
+  "homepage": "https://findmyfuture.ai",
+  "keywords": ["jobs", "internships", "resume", "cv", "career"]
+}

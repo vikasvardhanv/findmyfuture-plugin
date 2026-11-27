@@ -1,0 +1,23 @@
+{
+  "name": "findmyfuture",
+  "version": "1.0.0",
+  "description": "Search curated jobs and paid internships, score each one against your CV, and tailor your résumé for a job without invented experience.",
+  "author": { "name": "FindMyFuture" },
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "displayName": "FindMyFuture",
+    "developerName": "FindMyFuture",
+    "shortDescription": "Job search, CV match and résumé tailoring",
+    "longDescription": "FindMyFuture scans curated company career pages and ranks each job against the CV in your FindMyFuture account. Ask for the match on one job to get a score, the skills your CV lacks, and recommendations. Ask for a tailored résumé and FindMyFuture rewrites your CV for that job, then checks the draft against your original CV and removes anything it does not support. Students can list matching paid internships and tell a company they are interested. The plugin does not submit applications on other websites.",
+    "defaultPrompt": [
+      "Find remote data engineer jobs posted in the last 7 days and show the five best matches for my CV.",
+      "Tailor my résumé for that job and tell me which requirements my CV does not support."
+    ],
+    "logo": "./assets/logo.png",
+    "websiteURL": "https://findmyfuture.ai",
+    "privacyPolicyURL": "https://findmyfuture.ai/privacy",
+    "termsOfServiceURL": "https://findmyfuture.ai/terms",
+    "supportURL": "mailto:support@findmyfuture.ai"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "findmyfuture",
+  "owner": { "name": "FindMyFuture", "url": "https://findmyfuture.ai" },
+  "metadata": { "description": "The FindMyFuture plugin: job search, CV match and résumé tailoring from your FindMyFuture account." },
+  "plugins": [
+    {
+      "name": "findmyfuture",
+      "source": "./plugins/findmyfuture",
+      "description": "Search curated jobs and paid internships, score each one against your CV, and tailor your résumé for a job without invented experience."
+    }
+  ]
+}
